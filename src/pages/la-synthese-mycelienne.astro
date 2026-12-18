@@ -1,0 +1,63 @@
+---
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ecosystem } from '../ecosystem';
+import ExtLink from '../components/icons/ExtLink.astro';
+
+
+---
+<BaseLayout title="La synthèse mycélienne" description="Vue d'ensemble de tous les sites et les projets du Grand Mycélium">
+  <h1>Cartographie du Grand Mycélium</h1>
+
+<div class="ecosystem-flex-container">
+  {ecosystem.map((item) => item.name && 
+  <div class={item.triptyque?"triptyque":"notriptyque"}>
+    <hgroup>
+      <h2>{item.name}</h2>
+      <p>({item.type})</p>
+    </hgroup>
+    
+    <p>Site web : {item.name==='Agropunk'?<a>{item.url}</a>:item.url?<a>{item.url}</a> <ExtLink />:"pas encore édité"}</p>
+    <p>Rôle dans l'écosystème : {item.mainRole}</p>
+    <p>{item.triptyque?"Fait partie du triptyque fondateur":""}</p>
+    <p>Rôles annexes :</p>
+    <ul>
+      {item.secondaryRoles.map((role) => <li>{role}</li>)}
+    </ul>
+    {item.mainItems[0] && <p>Ressources notables :</p>}
+    <ul>
+      {item.mainItems.map((ressource) => <li>{ressource}</li>)}
+    </ul>
+    <p>Aux dernières nouvelles, {item.currentState}.</p>
+  </div>
+  )}
+</div>
+</BaseLayout>
+
+<style>
+  @layer page {
+   .ecosystem-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap: var(--space-lg);
+    div {
+      padding: var(--space-sm);
+      max-width: 550px;
+      flex: 1 1 350px;
+      &.triptyque {
+        border: 2px solid red;
+      }
+      &.notriptyque {
+        border: 2px solid green;
+      }
+      hgroup {
+        margin-bottom: var(--space-sm);
+        h2 {
+          margin: 0;
+        }
+      }
+    }
+   }
+  }
+</style>
